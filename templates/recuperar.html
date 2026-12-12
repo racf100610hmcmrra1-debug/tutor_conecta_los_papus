@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Recuperar Contraseña | TutorConecta</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="topbar" style="background:var(--vino-dark); color:white; border:none;">
+    <div style="display:flex; align-items:center; gap:12px;">
+        <svg width="44" height="34" viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M32 4L4 17L32 30L60 17L32 4Z" fill="#ffffff"/>
+<path d="M14 23V34C14 38.5 22 43 32 43C42 43 50 38.5 50 34V23L32 31.5L14 23Z" fill="#fce7f3"/>
+<path d="M56 19V33" stroke="#f9a8d4" stroke-width="3" stroke-linecap="round"/>
+<circle cx="56" cy="34" r="3" fill="#fbbf24"/>
+</svg>
+        <span style="font-size:1.35rem; font-weight:800;">Tutor<span style="color:#f472b6;">Conecta</span></span>
+    </div>
+    <a href="{{ url_for('index') }}" class="btn btn-primary btn-sm">⬅ Volver al Inicio</a>
+</div>
+<div class="auth-container" style="max-width:480px;">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+    <div class="card">
+        <h3>🔑 Recuperar Contraseña Única</h3>
+        <form method="POST">
+            <div class="form-group">
+                <label>Perfil de Usuario</label>
+                <select name="rol" required>
+                    <option value="alumno">Alumno</option>
+                    <option value="docente">Docente</option>
+                    <option value="tutor">Tutor</option>
+                    <option value="orientacion">Orientación</option>
+                    <option value="admin">Administrador</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Correo Electrónico Registrado</label>
+                <input type="email" name="correo" required>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Generar Nueva Contraseña</button>
+        </form>
+    </div>
+</div>
+</body>
+</html>

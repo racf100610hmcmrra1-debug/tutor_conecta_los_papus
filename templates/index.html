@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>TutorConecta | Acceso al Sistema</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="topbar" style="background:var(--vino-dark); color:white; border:none;">
+    <div style="display:flex; align-items:center; gap:12px;">
+        <svg width="44" height="34" viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M32 4L4 17L32 30L60 17L32 4Z" fill="#ffffff"/>
+<path d="M14 23V34C14 38.5 22 43 32 43C42 43 50 38.5 50 34V23L32 31.5L14 23Z" fill="#fce7f3"/>
+<path d="M56 19V33" stroke="#f9a8d4" stroke-width="3" stroke-linecap="round"/>
+<circle cx="56" cy="34" r="3" fill="#fbbf24"/>
+</svg>
+        <span style="font-size:1.35rem; font-weight:800;">Tutor<span style="color:#f472b6;">Conecta</span></span>
+    </div>
+    <a href="{{ url_for('recuperar') }}" class="btn btn-warning btn-sm">🔑 Recuperar Contraseña</a>
+</div>
+
+<div class="auth-container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="alert alert-{{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <div class="hero-banner">
+        <div>
+            <h2>Bienvenido a TutorConecta</h2>
+            <p>Selecciona tu perfil para iniciar sesión o crear tu cuenta con contraseña única.</p>
+        </div>
+        <svg class="hero-illustration" width="135" height="95" viewBox="0 0 140 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="28" y="68" width="84" height="14" rx="4" fill="#fbbf24"/>
+<rect x="34" y="71" width="72" height="8" rx="2" fill="#fef3c7"/>
+<rect x="22" y="52" width="90" height="15" rx="4" fill="#e11d48"/>
+<rect x="28" y="55" width="78" height="9" rx="2" fill="#ffe4e6"/>
+<path d="M68 12L24 30L68 48L112 30L68 12Z" fill="#3b0719"/>
+<path d="M40 37V49C40 53 52 58 68 58C84 58 96 53 96 49V37L68 49L40 37Z" fill="#5c0d28"/>
+<path d="M104 32V48" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
+<circle cx="104" cy="50" r="3.5" fill="#fbbf24"/>
+</svg>
+    </div>
+
+    <div class="auth-tabs">
+        <button class="auth-tab active" onclick="cambiarRol(event, 'alumno')">Alumno</button>
+        <button class="auth-tab" onclick="cambiarRol(event, 'docente')">Docente</button>
+        <button class="auth-tab" onclick="cambiarRol(event, 'tutor')">Tutor</button>
+        <button class="auth-tab" onclick="cambiarRol(event, 'orientacion')">Orientación</button>
+        <button class="auth-tab" onclick="cambiarRol(event, 'admin')">Administrador</button>
+    </div>
+
+    <!-- ALUMNO -->
+    <div id="role-alumno" class="section-view active">
+        <div class="grid-2">
+            <div class="card">
+                <h3>Iniciar Sesión - Alumno</h3>
+                <form action="{{ url_for('login') }}" method="POST">
+                    <input type="hidden" name="rol" value="alumno">
+                    <div class="form-group">
+                        <label>Correo Institucional (@soycecytem.mx)</label>
+                        <input type="email" name="correo" placeholder="nombre@soycecytem.mx" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Contraseña Única</label>
+                        <input type="password" name="password" placeholder="TC-XXXXXX" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width:100%;">Entrar al Panel</button>
+                    <p style="text-align:center; margin-top:12px;"><a href="{{ url_for('recuperar') }}" style="color:var(--vino-active); font-size:0.9rem;">¿Olvidaste tu contraseña? Recupérala</a></p>
+                </form>
+            </div>
+            <div class="card">
+                <h3>Registro de Alumno</h3>
+                <form action="{{ url_for('registro') }}" method="POST">
+                    <input type="hidden" name="rol" value="alumno">
+                    <div class="form-group">
+                        <label>Nombre Completo</label>
+                        <input type="text" name="nombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Correo (@soycecytem.mx)</label>
+                        <input type="email" name="correo" pattern=".+@soycecytem\.mx$" title="Debe terminar en @soycecytem.mx" placeholder="alumno@soycecytem.mx" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Grupo</label>
+                        <select name="grupo" required>
+                            <option value="">Selecciona tu grupo</option>
+                            {% for grupo_opcion in ['105', '205', '305', '405', '505', '605'] %}
+                            <option value="{{ grupo_opcion }}">{{ grupo_opcion }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-success" style="width:100%;">Registrarme y Generar Contraseña</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- DOCENTE -->
+    <div id="role-docente" class="section-view">
+        <div class="grid-2">
+            <div class="card">
+                <h3>Iniciar Sesión - Docente</h3>
+                <form action="{{ url_for('login') }}" method="POST">
+                    <input type="hidden" name="rol" value="docente">
+                    <div class="form-group">
+                        <label>Correo Electrónico</label>
+                        <input type="email" name="correo" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Contraseña Única</label>
+                        <input type="password" name="password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width:100%;">Entrar al Panel</button>
+                </form>
+            </div>
+            <div class="card">
+                <h3>Registro de Docente</h3>
+                <form action="{{ url_for('registro') }}" method="POST">
+                    <input type="hidden" name="rol" value="docente">
+                    <div class="form-group">
+                        <label>Nombre Completo</label>
+                        <input type="text" name="nombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Materia que Imparte</label>
+                        <input type="text" name="materia" placeholder="Ej. Pensamiento Matemático, Ciencias..." required>
+                    <div class="form-group">
+                        <label>Grupo a cargo</label>
+                        <select name="grupo" required>
+                            <option value="">Selecciona el grupo</option>
+                            {% for grupo_opcion in ['105', '205', '305', '405', '505', '605'] %}
+                            <option value="{{ grupo_opcion }}">{{ grupo_opcion }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Correo Electrónico</label>
+                        <input type="email" name="correo" required>
+                    </div>
+                    <button type="submit" class="btn btn-success" style="width:100%;">Crear cuenta y generar contraseña</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- TUTOR -->
+    <div id="role-tutor" class="section-view">
+        <div class="grid-2">
+            <div class="card">
+                <h3>Iniciar Sesión - Tutor</h3>
+                <form action="{{ url_for('login') }}" method="POST">
+                    <input type="hidden" name="rol" value="tutor">
+                    <div class="form-group">
+                        <label>Correo Electrónico</label>
+                        <input type="email" name="correo" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Contraseña Única</label>
+                        <input type="password" name="password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width:100%;">Entrar a Consulta</button>
+                </form>
+            </div>
+            <div class="card">
+                <h3>Registro de Tutor</h3>
+                <form action="{{ url_for('registro') }}" method="POST">
+                    <input type="hidden" name="rol" value="tutor">
+                    <div class="form-group">
+                        <label>Nombre Completo</label>
+                        <input type="text" name="nombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Teléfono</label>
+                        <input type="tel" name="telefono" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Cantidad de Hijos Inscritos</label>
+                        <input type="number" name="hijos_cantidad" min="1" value="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Correo Electrónico</label>
+                        <input type="email" name="correo" required>
+                    </div>
+                    <button type="submit" class="btn btn-success" style="width:100%;">Crear Perfil de Tutor</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ORIENTACIÓN -->
+    <div id="role-orientacion" class="section-view">
+        <div class="grid-2">
+            <div class="card">
+                <h3>Iniciar Sesión - Orientación</h3>
+                <form action="{{ url_for('login') }}" method="POST">
+                    <input type="hidden" name="rol" value="orientacion">
+                    <div class="form-group">
+                        <label>Correo Electrónico</label>
+                        <input type="email" name="correo" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Contraseña Única</label>
+                        <input type="password" name="password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width:100%;">Entrar al Panel</button>
+                </form>
+            </div>
+            <div class="card">
+                <h3>Registro de Orientación</h3>
+                <form action="{{ url_for('registro') }}" method="POST">
+                    <input type="hidden" name="rol" value="orientacion">
+                    <div class="form-group">
+                        <label>Nombre Completo</label>
+                        <input type="text" name="nombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Correo Electrónico</label>
+                        <input type="email" name="correo" required>
+                    </div>
+                    <button type="submit" class="btn btn-success" style="width:100%;">Crear cuenta y generar contraseña</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ADMINISTRADOR -->
+    <div id="role-admin" class="section-view">
+        <div class="grid-2">
+            <div class="card">
+                <h3>Iniciar Sesión - Administrador</h3>
+                <form action="{{ url_for('login') }}" method="POST">
+                    <input type="hidden" name="rol" value="admin">
+                    <div class="form-group">
+                        <label>Correo Electrónico</label>
+                        <input type="email" name="correo" placeholder="admin@cecytem.mx" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Contraseña</label>
+                        <input type="password" name="password" placeholder="ADMIN123" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width:100%;">Entrar como Administrador</button>
+                </form>
+            </div>
+            <div class="card">
+                <h3>Registrar Nuevo Administrador</h3>
+                <form action="{{ url_for('registro') }}" method="POST">
+                    <input type="hidden" name="rol" value="admin">
+                    <div class="form-group">
+                        <label>Nombre Completo</label>
+                        <input type="text" name="nombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Correo Electrónico</label>
+                        <input type="email" name="correo" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Teléfono</label>
+                        <input type="tel" name="telefono" required>
+                    </div>
+                    <button type="submit" class="btn btn-success" style="width:100%;">Crear Administrador</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function cambiarRol(evt, rol) {
+    document.querySelectorAll('.section-view').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.auth-tab').forEach(el => el.classList.remove('active'));
+    document.getElementById('role-' + rol).classList.add('active');
+    evt.currentTarget.classList.add('active');
+}
+</script>
+</body>
+</html>

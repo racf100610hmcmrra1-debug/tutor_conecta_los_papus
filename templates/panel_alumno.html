@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel Principal | TutorConecta</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="app-layout">
+    <!-- BARRA LATERAL AZUL MARINO -->
+    <aside class="sidebar">
+        <div>
+            <div class="sidebar-brand">
+                <svg width="44" height="34" viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M32 4L4 17L32 30L60 17L32 4Z" fill="#ffffff"/>
+<path d="M14 23V34C14 38.5 22 43 32 43C42 43 50 38.5 50 34V23L32 31.5L14 23Z" fill="#fce7f3"/>
+<path d="M56 19V33" stroke="#f9a8d4" stroke-width="3" stroke-linecap="round"/>
+<circle cx="56" cy="34" r="3" fill="#fbbf24"/>
+</svg>
+                <div class="sidebar-brand-title">Tutor<span>Conecta</span></div>
+            </div>
+            <nav class="sidebar-nav">
+                <button class="nav-item active" onclick="abrirSeccion(event, 'inicio', 'Panel principal')">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+                    Inicio
+                </button>
+                <button class="nav-item" onclick="abrirSeccion(event, 'asistencias', 'Asistencias')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    Asistencias
+                </button>
+                <button class="nav-item" onclick="abrirSeccion(event, 'calificaciones', 'Calificaciones')">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 9.2h3V19H5zM10.6 5h2.8v14h-2.8zm5.6 8H19v6h-2.8z"/></svg>
+                    Calificaciones
+                </button>
+                <button class="nav-item" onclick="abrirSeccion(event, 'inasistencias', 'Inasistencias')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                    Inasistencias
+                </button>
+                <button class="nav-item" onclick="abrirSeccion(event, 'quejas', 'Quejas y Observaciones')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                    Quejas
+                </button>
+                <button class="nav-item" onclick="abrirSeccion(event, 'reportes', 'Reportes')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                    Reportes
+                </button>
+                <button class="nav-item" onclick="abrirSeccion(event, 'perfil', 'Mi semestre y grupo')">
+                    ⚙ Mi semestre y grupo
+                </button>
+                <button class="nav-item" onclick="abrirSeccion(event, 'avisos', 'Avisos')">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+                    Avisos
+                </button>
+            </nav>
+        </div>
+        <div class="sidebar-footer">
+            <a href="{{ url_for('logout') }}" class="logout-link">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                Cerrar sesión
+            </a>
+        </div>
+    </aside>
+
+    <!-- CONTENIDO DERECHO -->
+    <div class="main-wrapper">
+        <header class="topbar">
+            <div class="topbar-title" id="header-titulo">Panel principal</div>
+            <button class="btn btn-primary btn-sm" type="button" onclick="window.location.reload()">↻ Actualizar</button>
+            <div class="user-badge-pill">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                <span>{{ alumno.nombre }} • Alumno - Grupo {{ alumno.grupo }}</span>
+            </div>
+        </header>
+
+        <main class="content-area">
+            <!-- 1. INICIO -->
+            <div id="sec-inicio" class="section-view active">
+                <div class="hero-banner">
+                    <div>
+                        <h2>¡Bienvenido, {{ alumno.nombre }}!</h2>
+                        <p>Panel general del sistema TutorConecta.</p>
+                    </div>
+                    <svg class="hero-illustration" width="135" height="95" viewBox="0 0 140 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="28" y="68" width="84" height="14" rx="4" fill="#fbbf24"/>
+<rect x="34" y="71" width="72" height="8" rx="2" fill="#fef3c7"/>
+<rect x="22" y="52" width="90" height="15" rx="4" fill="#e11d48"/>
+<rect x="28" y="55" width="78" height="9" rx="2" fill="#ffe4e6"/>
+<path d="M68 12L24 30L68 48L112 30L68 12Z" fill="#3b0719"/>
+<path d="M40 37V49C40 53 52 58 68 58C84 58 96 53 96 49V37L68 49L40 37Z" fill="#5c0d28"/>
+<path d="M104 32V48" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
+<circle cx="104" cy="50" r="3.5" fill="#fbbf24"/>
+</svg>
+                </div>
+
+                <div class="cards-grid">
+                    <div class="icon-card" onclick="abrirSeccionPorId('asistencias', 'Asistencias')">
+                        <div class="icon-circle bg-circle-blue">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+                        </div>
+                        <div class="icon-card-label">Asistencias</div>
+                    </div>
+
+                    <div class="icon-card" onclick="abrirSeccionPorId('calificaciones', 'Calificaciones')">
+                        <div class="icon-circle bg-circle-green">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94.63 1.5 1.98 2.63 3.61 2.96V19H7v2h10v-2h-4v-3.1c1.63-.33 2.98-1.46 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2z"/></svg>
+                        </div>
+                        <div class="icon-card-label">Calificaciones</div>
+                    </div>
+
+                    <div class="icon-card" onclick="abrirSeccionPorId('inasistencias', 'Inasistencias')">
+                        <div class="icon-circle bg-circle-red">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg>
+                        </div>
+                        <div class="icon-card-label">Inasistencias</div>
+                    </div>
+
+                    <div class="icon-card" onclick="abrirSeccionPorId('quejas', 'Quejas y Observaciones')">
+                        <div class="icon-circle bg-circle-purple">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 9h12v2H6V9zm8 5H6v-2h8v2zm4-6H6V6h12v2z"/></svg>
+                        </div>
+                        <div class="icon-card-label">Quejas</div>
+                    </div>
+
+                    <div class="icon-card" onclick="abrirSeccionPorId('reportes', 'Reportes')">
+                        <div class="icon-circle bg-circle-teal">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 9.2h3V19H5zM10.6 5h2.8v14h-2.8zm5.6 8H19v6h-2.8z"/></svg>
+                        </div>
+                        <div class="icon-card-label">Reportes</div>
+                    </div>
+
+                    <div class="icon-card" onclick="abrirSeccionPorId('avisos', 'Avisos')">
+                        <div class="icon-circle bg-circle-amber">
+                            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
+                        </div>
+                        <div class="icon-card-label">Avisos</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. ASISTENCIAS -->
+            <div id="sec-asistencias" class="section-view">
+                <div class="card">
+                    <h3>Mis Asistencias</h3>
+                    <p style="color:var(--text-muted); margin-bottom:14px;">Aquí puedes consultar únicamente tus asistencias personales.</p>
+                    <div class="table-responsive">
+                        <table>
+                            <thead><tr><th>Materia</th><th>Asistencias Registradas</th></tr></thead>
+                            <tbody>
+                                {% for ac in academico %}
+                                <tr>
+                                    <td><strong>{{ ac.materia }}</strong></td>
+                                    <td><span class="badge badge-ok">{{ ac.asistencias }} asistencias</span></td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. CALIFICACIONES -->
+            <div id="sec-calificaciones" class="section-view">
+                <div class="card">
+                    <h3>Mis Calificaciones</h3>
+                    <p style="color:var(--text-muted); margin-bottom:14px;">Calificaciones asignadas por tu docente a cargo.</p>
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr><th>Materia</th><th>Parcial 1</th><th>Parcial 2</th><th>Parcial 3</th><th>Promedio Final</th><th>Estatus</th></tr>
+                            </thead>
+                            <tbody>
+                                {% for ac in academico %}
+                                <tr>
+                                    <td><strong>{{ ac.materia }}</strong></td>
+                                    <td>{{ ac.parcial1 }}</td>
+                                    <td>{{ ac.parcial2 }}</td>
+                                    <td>{{ ac.parcial3 }}</td>
+                                    <td style="color:var(--vino-active); font-weight:800;">{{ ac.calificacion }}</td>
+                                    <td>
+                                        {% if ac.en_recuperacion == 1 %}
+                                            <span class="badge badge-rec">En Recuperación</span>
+                                        {% else %}
+                                            <span class="badge badge-ok">Aprobado</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. INASISTENCIAS -->
+            <div id="sec-inasistencias" class="section-view">
+                <div class="card">
+                    <h3>Mis Inasistencias (Faltas)</h3>
+                    <p style="color:var(--text-muted); margin-bottom:14px;">Registro individual de faltas acumuladas.</p>
+                    <div class="table-responsive">
+                        <table>
+                            <thead><tr><th>Materia</th><th>Faltas / Inasistencias</th></tr></thead>
+                            <tbody>
+                                {% for ac in academico %}
+                                <tr>
+                                    <td><strong>{{ ac.materia }}</strong></td>
+                                    <td><span class="badge badge-rec">{{ ac.inasistencias }} faltas</span></td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. QUEJAS -->
+            <div id="sec-quejas" class="section-view">
+                <div class="card">
+                    <h3>Quejas y Observaciones del Ciclo Escolar</h3>
+                    {% if quejas %}
+                        <table>
+                            <thead><tr><th>Observación</th><th>Registrada por</th><th>Fecha</th></tr></thead>
+                            <tbody>
+                                {% for q in quejas %}
+                                <tr>
+                                    <td>{{ q.observacion }}</td>
+                                    <td>{{ q.autor_nombre }} ({{ q.autor_rol }})</td>
+                                    <td>{{ q.fecha }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    {% else %}
+                        <p style="color:var(--text-muted);">No tienes observaciones o quejas registradas.</p>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- 6. REPORTES -->
+            <div id="sec-reportes" class="section-view">
+                <div class="card">
+                    <h3>Mis Reportes</h3>
+                    {% if reportes %}
+                        <table>
+                            <thead><tr><th>Título</th><th>Descripción</th><th>Emitido por</th><th>Fecha</th></tr></thead>
+                            <tbody>
+                                {% for r in reportes %}
+                                <tr>
+                                    <td><strong>{{ r.titulo }}</strong></td>
+                                    <td>{{ r.descripcion }}</td>
+                                    <td>{{ r.autor_nombre }} ({{ r.autor_rol }})</td>
+                                    <td>{{ r.fecha }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    {% else %}
+                        <p style="color:var(--text-muted);">No tienes reportes registrados.</p>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- PERFIL ACADÉMICO -->
+            <div id="sec-perfil" class="section-view">
+                <div class="card">
+                    <h3>Actualizar semestre y grupo</h3>
+                    <p>Al cambiar el semestre, el grupo se actualiza automáticamente: semestre 1 = grupo 105, semestre 2 = grupo 205, etc.</p>
+                    <p><strong>Semestre actual:</strong> {{ alumno.semestre or '1' }} • <strong>Grupo actual:</strong> {{ alumno.grupo }}</p>
+                    <form action="{{ url_for('actualizar_perfil_alumno') }}" method="POST">
+                        <div class="form-group">
+                            <label for="semestre-alumno">Selecciona tu semestre</label>
+                            <select id="semestre-alumno" name="semestre" required>
+                                {% for s in ['1','2','3','4','5','6'] %}
+                                <option value="{{ s }}" {% if (alumno.semestre|string) == s %}selected{% endif %}>{{ s }}° semestre — Grupo {{ s }}05</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Guardar cambios</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- 7. AVISOS -->
+            <div id="sec-avisos" class="section-view">
+                <div class="card">
+                    <h3>Avisos para Alumnos</h3>
+                    {% for av in avisos %}
+                        <div style="padding:14px; border:1px solid var(--border-soft); border-radius:12px; margin-bottom:12px;">
+                            <strong style="color:var(--vino-active);">{{ av.titulo }}</strong>
+                            <p style="margin:6px 0;">{{ av.mensaje }}</p>
+                            <small style="color:var(--text-muted);">{{ av.autor_nombre }} ({{ av.autor_rol }}) • {{ av.fecha }}</small>
+                        </div>
+                    {% else %}
+                        <p style="color:var(--text-muted);">No hay avisos nuevos.</p>
+                    {% endfor %}
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<script>
+function abrirSeccion(evt, idSec, titulo) {
+    document.querySelectorAll('.section-view').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    document.getElementById('sec-' + idSec).classList.add('active');
+    if(evt) evt.currentTarget.classList.add('active');
+    document.getElementById('header-titulo').innerText = titulo;
+}
+function abrirSeccionPorId(idSec, titulo) {
+    document.querySelectorAll('.section-view').forEach(s => s.classList.remove('active'));
+    document.getElementById('sec-' + idSec).classList.add('active');
+    document.getElementById('header-titulo').innerText = titulo;
+    document.querySelectorAll('.nav-item').forEach(n => {
+        n.classList.toggle('active', n.innerText.trim().toLowerCase() === idSec.toLowerCase());
+    });
+}
+</script>
+</body>
+</html>

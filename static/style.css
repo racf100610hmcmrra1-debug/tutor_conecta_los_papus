@@ -1,0 +1,363 @@
+
+:root {
+    --vino-dark: #4a0e23;
+    --vino-hover: #671733;
+    --vino-active: #881c40;
+    --vino-banner-start: #7b1638;
+    --vino-banner-end: #520d25;
+    --vino-accent-light: #f9a8d4;
+    --gold-accent: #d97706;
+    --bg-main: #fdf8f9;
+    --white: #ffffff;
+    --text-dark: #2c101a;
+    --text-muted: #6b525b;
+    --border-soft: #eedce2;
+    --danger: #be123c;
+    --success: #047857;
+    --warning: #b45309;
+    --shadow-card: 0 6px 20px rgba(74, 14, 35, 0.08);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+    background: linear-gradient(180deg, #fffafb 0%, #f6eaee 100%);
+    color: var(--text-dark);
+    min-height: 100vh;
+}
+
+/* --- ESTRUCTURA PRINCIPAL CON SIDEBAR COLOR VINO --- */
+.app-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 245px;
+    background-color: var(--vino-dark);
+    color: var(--white);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 24px 16px;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 100;
+}
+
+.sidebar-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    margin-bottom: 20px;
+}
+
+.sidebar-brand-title {
+    font-size: 1.3rem;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+}
+
+.sidebar-brand-title span {
+    color: #f472b6;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border-radius: 12px;
+    color: rgba(255, 255, 255, 0.86);
+    font-weight: 500;
+    font-size: 0.96rem;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    text-align: left;
+    transition: all 0.2s ease;
+}
+
+.nav-item svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+.nav-item:hover {
+    background-color: var(--vino-hover);
+    color: var(--white);
+}
+
+.nav-item.active {
+    background-color: var(--vino-active);
+    color: var(--white);
+    font-weight: 700;
+    box-shadow: 0 4px 14px rgba(136, 28, 64, 0.5);
+    border: 1px solid rgba(244, 114, 182, 0.3);
+}
+
+.sidebar-footer {
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.logout-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    color: rgba(255, 255, 255, 0.88);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    border-radius: 12px;
+    transition: background 0.2s;
+}
+
+.logout-link:hover {
+    background-color: rgba(244, 63, 94, 0.25);
+    color: #fecdd3;
+}
+
+/* --- ÁREA DERECHA --- */
+.main-wrapper {
+    margin-left: 245px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.topbar {
+    background-color: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border-soft);
+    padding: 16px 34px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+.topbar-title {
+    font-size: 1.55rem;
+    font-weight: 800;
+    color: var(--vino-dark);
+}
+
+.user-badge-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #fdf2f5;
+    color: var(--vino-active);
+    border: 1px solid #f5c2d1;
+    padding: 7px 16px;
+    border-radius: 25px;
+    font-weight: 700;
+    font-size: 0.88rem;
+}
+
+.content-area {
+    padding: 28px 34px;
+    max-width: 1180px;
+}
+
+/* --- BANNER DE BIENVENIDA EN DEGRADADO VINO Y BORGOÑA --- */
+.hero-banner {
+    background: linear-gradient(135deg, var(--vino-banner-start) 0%, var(--vino-banner-end) 100%);
+    color: var(--white);
+    border-radius: 20px;
+    padding: 28px 36px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 10px 26px rgba(74, 14, 35, 0.25);
+    margin-bottom: 28px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-banner h2 {
+    font-size: 1.65rem;
+    font-weight: 800;
+    margin-bottom: 6px;
+}
+
+.hero-banner p {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.92);
+}
+
+.hero-illustration {
+    flex-shrink: 0;
+}
+
+/* --- CUADRÍCULA DE TARJETAS CON ICONOS ARMÓNICOS AL VINO --- */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 22px;
+    margin-bottom: 28px;
+}
+
+.icon-card {
+    background: var(--white);
+    border-radius: 18px;
+    padding: 28px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    box-shadow: var(--shadow-card);
+    border: 1px solid var(--border-soft);
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.icon-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 26px rgba(74, 14, 35, 0.14);
+    border-color: #e5b8c7;
+}
+
+.icon-circle {
+    width: 66px;
+    height: 66px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.icon-circle svg {
+    width: 32px;
+    height: 32px;
+}
+
+/* Variables de color que armonizan con Vino: Borgoña, Esmeralda, Carmesí, Ciruela, Dorado Ámbar, Terracota */
+.bg-circle-blue { background: #fce7f3; color: #9d174d; }
+.bg-circle-green { background: #d1fae5; color: #065f46; }
+.bg-circle-red { background: #ffe4e6; color: #be123c; }
+.bg-circle-purple { background: #f3e8ff; color: #6b21a8; }
+.bg-circle-teal { background: #fef3c7; color: #b45309; }
+.bg-circle-amber { background: #ffedd5; color: #c2410c; }
+.bg-circle-indigo { background: #fae8ff; color: #86198f; }
+
+.icon-card-label {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+/* --- TARJETAS DE CONTENIDO Y TABLAS --- */
+.card {
+    background: var(--white);
+    border-radius: 18px;
+    padding: 26px;
+    box-shadow: var(--shadow-card);
+    border: 1px solid var(--border-soft);
+    margin-bottom: 24px;
+}
+
+.card h3 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--vino-dark);
+    margin-bottom: 16px;
+}
+
+.grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 24px;
+}
+
+.form-group { margin-bottom: 14px; }
+label { display: block; margin-bottom: 6px; font-size: 0.88rem; font-weight: 600; color: #5c3c47; }
+
+input, select, textarea {
+    width: 100%;
+    padding: 10px 14px;
+    background: #fdf9fa;
+    border: 1px solid #dfc5ce;
+    border-radius: 10px;
+    color: var(--text-dark);
+    font-size: 0.95rem;
+    outline: none;
+}
+input:focus, select:focus, textarea:focus {
+    border-color: var(--vino-active);
+    background: var(--white);
+}
+
+.btn {
+    display: inline-block;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+    font-size: 0.92rem;
+    transition: opacity 0.2s, transform 0.15s;
+}
+.btn:hover { opacity: 0.92; transform: translateY(-1px); }
+.btn-primary { background: var(--vino-active); color: var(--white); }
+.btn-success { background: var(--success); color: var(--white); }
+.btn-danger { background: var(--danger); color: var(--white); }
+.btn-warning { background: var(--gold-accent); color: var(--white); }
+.btn-sm { padding: 6px 12px; font-size: 0.84rem; }
+
+.table-responsive { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border-soft); font-size: 0.92rem; }
+th { background: #faf2f5; color: var(--vino-dark); font-weight: 700; font-size: 0.82rem; text-transform: uppercase; }
+
+.badge { padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 700; }
+.badge-ok { background: #dcfce7; color: #166534; }
+.badge-rec { background: #ffe4e6; color: #9f1239; }
+
+.alert { padding: 14px 18px; border-radius: 12px; margin-bottom: 20px; font-weight: 600; font-size: 0.92rem; }
+.alert-success { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+.alert-danger { background: #ffe4e6; color: #9f1239; border: 1px solid #fda4af; }
+.alert-warning { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+
+.section-view { display: none; }
+.section-view.active { display: block; }
+
+/* Login / Registro */
+.auth-container { max-width: 1050px; margin: 36px auto; padding: 0 20px; }
+.auth-tabs { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 24px; }
+.auth-tab {
+    background: var(--white); border: 1px solid var(--border-soft); padding: 10px 22px;
+    border-radius: 25px; font-weight: 700; color: var(--text-muted); cursor: pointer;
+}
+.auth-tab.active { background: var(--vino-dark); color: var(--white); border-color: var(--vino-dark); }
+
+@media (max-width: 768px) {
+    .sidebar { width: 100%; position: relative; height: auto; }
+    .main-wrapper { margin-left: 0; }
+    .app-layout { flex-direction: column; }
+    .hero-banner { flex-direction: column; text-align: center; gap: 16px; }
+}

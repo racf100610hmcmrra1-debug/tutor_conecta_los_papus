@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel Tutor | TutorConecta</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="app-layout">
+    <aside class="sidebar">
+        <div>
+            <div class="sidebar-brand">
+                <svg width="44" height="34" viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M32 4L4 17L32 30L60 17L32 4Z" fill="#ffffff"/>
+<path d="M14 23V34C14 38.5 22 43 32 43C42 43 50 38.5 50 34V23L32 31.5L14 23Z" fill="#fce7f3"/>
+<path d="M56 19V33" stroke="#f9a8d4" stroke-width="3" stroke-linecap="round"/>
+<circle cx="56" cy="34" r="3" fill="#fbbf24"/>
+</svg>
+                <div class="sidebar-brand-title">Tutor<span>Conecta</span></div>
+            </div>
+            <nav class="sidebar-nav">
+                <button class="nav-item active" onclick="abrirSeccion(event, 'boleta', 'Boleta de Calificaciones')">Boleta</button>
+                <button class="nav-item" onclick="abrirSeccion(event, 'hijos', 'Mis hijos')">Mis hijos</button>
+                <button class="nav-item" onclick="abrirSeccion(event, 'reportes', 'Reportes')">Reportes</button>
+            </nav>
+        </div>
+        <div class="sidebar-footer">
+            <a href="{{ url_for('logout') }}" class="logout-link">Cerrar sesión</a>
+        </div>
+    </aside>
+
+    <div class="main-wrapper">
+        <header class="topbar">
+            <div class="topbar-title" id="header-titulo">Boleta de Calificaciones</div>
+            <div class="user-badge-pill"><span>{{ session.nombre }} • Tutor</span></div>
+        </header>
+
+        <main class="content-area">
+            <div id="sec-boleta" class="section-view active">
+                <div class="card">
+                    <h3>Selecciona a tu hijo para consultar su avance</h3>
+                    <label for="filtro-hijo">Hijo vinculado</label>
+                    <select id="filtro-hijo" onchange="filtrarHijo(this.value)">
+                        <option value="todos">Todos mis hijos</option>
+                        {% for hijo in hijos %}
+                        <option value="{{ hijo.id }}">{{ hijo.nombre }} — Grupo {{ hijo.grupo }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="card">
+                    <h3>Boleta Oficial de Calificaciones (Solo Lectura)</h3>
+                    <div class="table-responsive">
+                        <table>
+                            <thead><tr><th>Alumno</th><th>Grupo</th><th>Materia</th><th>P1</th><th>P2</th><th>P3</th><th>Promedio</th><th>Asistencias</th><th>Inasistencias</th></tr></thead>
+                            <tbody>
+                                {% for ac in academico %}
+                                <tr data-alumno="{{ ac.alumno_id }}">
+                                    <td><strong>{{ ac.alumno_nombre }}</strong></td>
+                                    <td>{{ ac.grupo }}</td>
+                                    <td>{{ ac.materia }}</td>
+                                    <td>{{ ac.parcial1 }}</td>
+                                    <td>{{ ac.parcial2 }}</td>
+                                    <td>{{ ac.parcial3 }}</td>
+                                    <td style="color:var(--vino-active); font-weight:800;">{{ ac.calificacion }}</td>
+                                    <td>{{ ac.asistencias }}</td>
+                                    <td>{{ ac.inasistencias }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div id="sec-hijos" class="section-view">
+                <div class="card">
+                    <h3>Vincular a un hijo</h3>
+                    <p>Selecciona primero el grupo y después el nombre del alumno. Repite el proceso para cada hijo.</p>
+                    <form action="{{ url_for('tutor_vincular_hijo') }}" method="POST">
+                        <div class="form-group">
+                            <label for="grupo-hijo">Grupo</label>
+                            <select id="grupo-hijo" required onchange="filtrarAlumnosDisponibles()">
+                                <option value="">Selecciona un grupo</option>
+                                {% for g in ['105','205','305','405','505','605'] %}
+                                <option value="{{ g }}">{{ g }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="alumno-hijo">Nombre del hijo</label>
+                            <select id="alumno-hijo" name="alumno_id" required>
+                                <option value="">Primero selecciona un grupo</option>
+                                {% for alumno in alumnos_disponibles %}
+                                <option value="{{ alumno.id }}" data-grupo="{{ alumno.grupo }}">{{ alumno.nombre }} — {{ alumno.grupo }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Agregar hijo a mi panel</button>
+                    </form>
+                </div>
+                <div class="card">
+                    <h3>Mis hijos vinculados</h3>
+                    {% for hijo in hijos %}
+                    <div style="display:flex;justify-content:space-between;align-items:center;padding:10px;border-bottom:1px solid #eee;">
+                        <div><strong>{{ hijo.nombre }}</strong><br><small>Grupo {{ hijo.grupo }}</small></div>
+                        <form action="{{ url_for('tutor_quitar_hijo', alumno_id=hijo.id) }}" method="POST" onsubmit="return confirm('¿Quitar este vínculo?')">
+                            <button class="btn btn-warning btn-sm" type="submit">Quitar</button>
+                        </form>
+                    </div>
+                    {% else %}
+                    <p>Aún no has vinculado alumnos a tu perfil.</p>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div id="sec-reportes" class="section-view">
+                <div class="card">
+                    <h3>Reportes Registrados</h3>
+                    <table>
+                        <thead><tr><th>Alumno</th><th>Título</th><th>Descripción</th><th>Fecha</th></tr></thead>
+                        <tbody>
+                            {% for r in reportes %}
+                            <tr data-alumno="{{ r.alumno_id }}"><td>{{ r.alumno_nombre }}</td><td>{{ r.titulo }}</td><td>{{ r.descripcion }}</td><td>{{ r.fecha }}</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+<script>
+function filtrarAlumnosDisponibles() {
+    const grupo = document.getElementById('grupo-hijo').value;
+    const select = document.getElementById('alumno-hijo');
+    let visibles = 0;
+    Array.from(select.options).forEach((op, i) => {
+        if (i === 0) { op.hidden = false; return; }
+        const mostrar = op.dataset.grupo === grupo;
+        op.hidden = !mostrar;
+        if (mostrar) visibles++;
+    });
+    select.value = '';
+    select.options[0].text = visibles ? 'Selecciona el nombre' : 'No hay alumnos registrados en este grupo';
+}
+function filtrarHijo(id) {
+    document.querySelectorAll('[data-alumno]').forEach(row => {
+        row.style.display = (id === 'todos' || row.dataset.alumno === id) ? '' : 'none';
+    });
+}
+function abrirSeccion(evt, idSec, titulo) {
+    document.querySelectorAll('.section-view').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    document.getElementById('sec-' + idSec).classList.add('active');
+    evt.currentTarget.classList.add('active');
+    document.getElementById('header-titulo').innerText = titulo;
+}
+</script>
+</body>
+</html>

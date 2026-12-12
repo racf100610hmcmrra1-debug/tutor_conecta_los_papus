@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel Administrador | TutorConecta</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="app-layout">
+    <aside class="sidebar">
+        <div>
+            <div class="sidebar-brand">
+                <svg width="44" height="34" viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M32 4L4 17L32 30L60 17L32 4Z" fill="#ffffff"/>
+<path d="M14 23V34C14 38.5 22 43 32 43C42 43 50 38.5 50 34V23L32 31.5L14 23Z" fill="#fce7f3"/>
+<path d="M56 19V33" stroke="#f9a8d4" stroke-width="3" stroke-linecap="round"/>
+<circle cx="56" cy="34" r="3" fill="#fbbf24"/>
+</svg>
+                <div class="sidebar-brand-title">Tutor<span>Conecta</span></div>
+            </div>
+            <nav class="sidebar-nav">
+                <button class="nav-item active" onclick="abrirSeccion(event, 'solicitudes', 'Solicitudes')">Solicitudes</button>
+                <button class="nav-item" onclick="abrirSeccion(event, 'usuarios', 'Usuarios')">Usuarios</button>
+            </nav>
+        </div>
+        <div class="sidebar-footer">
+            <a href="{{ url_for('logout') }}" class="logout-link">Cerrar sesión</a>
+        </div>
+    </aside>
+
+    <div class="main-wrapper">
+        <header class="topbar">
+            <div class="topbar-title" id="header-titulo">Solicitudes</div>
+            <div class="user-badge-pill"><span>{{ session.nombre }} • Administrador</span></div>
+        </header>
+
+        <main class="content-area">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endwith %}
+
+            <div id="sec-solicitudes" class="section-view active">
+                <div class="card">
+                    <h3>Solicitudes Pendientes (Docentes y Orientación)</h3>
+                    {% if solicitudes %}
+                        <table>
+                            <thead><tr><th>Rol</th><th>Nombre</th><th>Correo</th><th>Materia</th><th>Acción</th></tr></thead>
+                            <tbody>
+                                {% for sol in solicitudes %}
+                                <tr>
+                                    <td>{{ sol.rol|upper }}</td>
+                                    <td>{{ sol.nombre }}</td>
+                                    <td>{{ sol.correo }}</td>
+                                    <td>{{ sol.materia or 'N/A' }}</td>
+                                    <td>
+                                        {% if es_primer_admin == 1 %}
+                                            <a href="{{ url_for('aprobar_usuario', uid=sol.id) }}" class="btn btn-success btn-sm">Aceptar</a>
+                                        {% else %}
+                                            <span>Solo Primer Admin</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    {% else %}
+                        <p style="color:var(--text-muted);">No hay solicitudes pendientes.</p>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div id="sec-usuarios" class="section-view">
+                <div class="card">
+                    <h3>Todos los Usuarios</h3>
+                    <div class="table-responsive">
+                        <table>
+                            <thead><tr><th>Rol</th><th>Nombre</th><th>Correo</th><th>Clave</th><th>Grupo</th><th>Materia</th><th>Acciones</th></tr></thead>
+                            <tbody>
+                                {% for u in usuarios %}
+                                <tr>
+                                    <form action="{{ url_for('admin_editar_usuario') }}" method="POST">
+                                        <input type="hidden" name="id" value="{{ u.id }}">
+                                        <td>{{ u.rol|upper }}</td>
+                                        <td><input type="text" name="nombre" value="{{ u.nombre }}"></td>
+                                        <td><input type="email" name="correo" value="{{ u.correo }}"></td>
+                                        <td><code>{{ u.password }}</code></td>
+                                        <td><input type="text" name="grupo" value="{{ u.grupo or '' }}" style="width:70px;"></td>
+                                        <td><input type="text" name="materia" value="{{ u.materia or '' }}" style="width:110px;"></td>
+                                        <td style="display:flex; gap:5px;">
+                                            <button type="submit" class="btn btn-primary btn-sm">Guardar</button>
+                                            {% if u.es_primer_admin == 0 %}
+                                                <a href="{{ url_for('admin_eliminar_usuario', uid=u.id) }}" class="btn btn-danger btn-sm">Eliminar</a>
+                                            {% endif %}
+                                        </td>
+                                    </form>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+<script>
+function abrirSeccion(evt, idSec, titulo) {
+    document.querySelectorAll('.section-view').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    document.getElementById('sec-' + idSec).classList.add('active');
+    evt.currentTarget.classList.add('active');
+    document.getElementById('header-titulo').innerText = titulo;
+}
+</script>
+</body>
+</html>
